@@ -14,7 +14,7 @@
 
 ## Abstract
 
-AgriLink is a web-based marketplace prototype designed to improve connections between smallholder farmers and produce buyers. Farmers can publish produce listings containing crop, quantity, unit, county and asking price. Buyers can discover available listings and submit enquiries. The platform also provides an agricultural knowledge hub for extension resources and an administrative view for basic platform oversight.
+AgriLink is a web-based marketplace prototype designed to improve connections between smallholder farmers and produce buyers. Farmers can publish produce listings containing crop, quantity, unit, county and asking price. Buyers can discover available listings and submit enquiries. The platform also provides an agricultural knowledge hub for extension resources, aggregated asking-price insights from current listings, and an administrative view for basic platform oversight.
 
 The application uses a React and TypeScript frontend, a NestJS REST API, Prisma ORM and SQLite for local demonstration. Authentication uses JSON Web Tokens, passwords are hashed with bcrypt, and protected operations enforce role and listing-ownership checks. The repository includes requirements, architecture and data-model documentation, API guidance, a user guide, automated business-rule tests and a GitHub Actions build workflow.
 
@@ -47,7 +47,7 @@ To design and implement a web-based platform that connects smallholder farmers w
 
 ### 1.4 Scope
 
-The MVP includes authentication, produce listings, search/filtering, enquiries, a knowledge hub, a basic admin dashboard and local database setup. Payments, delivery coordination, live weather, official market-price feeds, SMS and farm-coordinate mapping are outside the current release.
+The MVP includes authentication, produce listings, search/filtering, enquiries, a knowledge hub, aggregated asking-price insights, a basic admin dashboard and local database setup. Payments, delivery coordination, live weather, official market-price feeds, SMS and farm-coordinate mapping are outside the current release.
 
 ## 2. Requirements
 
