@@ -25,6 +25,7 @@ Run `npm install`, `cp .env.example server/.env`, `npm run db:generate`, `npm ru
 | T-15 | Admin accesses overview | HTTP 200 |
 | T-16 | Search by crop/county | Matching listings returned |
 | T-17 | Mobile viewport | Navigation/cards usable |
+| T-18 | GET /api/insights/prices | Returns average asking-price summaries grouped by crop, county and unit; empty result is valid when no listings exist |
 
 ## Evidence
 Capture landing page, marketplace, registration/login, farmer listing, buyer enquiry, knowledge hub and successful build output.
