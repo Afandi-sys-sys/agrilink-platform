@@ -3,6 +3,7 @@ import { JwtModule, JwtService } from "@nestjs/jwt";
 import { PrismaClient } from "@prisma/client";
 import * as bcrypt from "bcryptjs";
 import { IsEmail, IsString, MinLength, IsOptional, IsNumber, Min, IsIn } from "class-validator";
+import { canManageListing, isValidEnquiryStatus } from "./domain";
 @Injectable()
 class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   async onModuleInit() { await this.$connect(); }
@@ -92,7 +93,7 @@ class ProduceController {
   }
   @Patch(":id") @UseGuards(TokenGuard) async update(@Req() req: any, @Param("id") id: string, @Body() dto: Partial<ProduceDto>) {
     const item = await this.db.produce.findUnique({ where: { id } }); if (!item) throw new NotFoundException();
-    if (item.farmerId !== req.user.sub && req.user.role !== "ADMIN") throw new ForbiddenException();
+    if (!canManageListing(req.user.sub, item.farmerId, req.user.role)) throw new ForbiddenException();
     return this.db.produce.update({ where: { id }, data: dto });
   }
   @Delete(":id") @UseGuards(TokenGuard) async remove(@Req() req: any, @Param("id") id: string) {
@@ -114,7 +115,7 @@ class EnquiryController {
     return this.db.enquiry.findMany({ where: req.user.role === "BUYER" ? { buyerId: req.user.sub } : { produce: { farmerId: req.user.sub } }, include: { buyer: { select: { name: true, email: true, phone: true } }, produce: true }, orderBy: { createdAt: "desc" } });
   }
   @Patch(":id/status") @UseGuards(TokenGuard) async status(@Req() req: any, @Param("id") id: string, @Body("status") status: string) {
-    if (!["ACCEPTED","DECLINED","COMPLETED"].includes(status)) throw new BadRequestException("Invalid status");
+    if (!isValidEnquiryStatus(status)) throw new BadRequestException("Invalid status");
     const e = await this.db.enquiry.findUnique({ where: { id }, include: { produce: true } }); if (!e) throw new NotFoundException();
     if (e.produce.farmerId !== req.user.sub && req.user.role !== "ADMIN") throw new ForbiddenException();
     return this.db.enquiry.update({ where: { id }, data: { status } });
