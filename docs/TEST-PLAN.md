@@ -1,7 +1,7 @@
 # Test and Acceptance Plan
 
 ## Automated checks
-Run `npm install`, `npm run db:generate`, `npm run db:push`, `npm run db:seed`, then `npm run build`. Record actual output/date. Do not claim a check passed unless executed.
+Run `npm install`, `cp .env.example server/.env`, `npm run db:generate`, `npm run db:push`, `npm run db:seed`, `npm run test -w server`, then `npm run build`. Record actual output/date. Do not claim a check passed unless executed.
 
 ## Manual acceptance matrix
 | ID | Scenario | Expected result |
