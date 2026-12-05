@@ -127,6 +127,26 @@ class ArticleController {
   @Get() list() { return this.db.article.findMany({ orderBy: { createdAt: "desc" } }); }
   @Post() @UseGuards(TokenGuard, RoleGuard) @Roles("EXTENSION_OFFICER","ADMIN") create(@Req() req: any, @Body() dto: ArticleDto) { return this.db.article.create({ data: { ...dto, author: req.user.email } }); }
 }
+@Controller("insights")
+class InsightsController {
+  constructor(private db: PrismaService) {}
+  @Get("prices") async prices() {
+    const rows = await this.db.produce.groupBy({
+      by: ["crop", "county", "unit"],
+      where: { available: true },
+      _avg: { pricePerUnit: true },
+      _count: { id: true },
+      orderBy: [{ crop: "asc" }, { county: "asc" }, { unit: "asc" }]
+    });
+    return rows.map(row => ({
+      crop: row.crop,
+      county: row.county,
+      unit: row.unit,
+      averageAskingPrice: row._avg.pricePerUnit || 0,
+      listingCount: row._count.id
+    }));
+  }
+}
 @Controller("admin")
 @UseGuards(TokenGuard, RoleGuard)
 @Roles("ADMIN")
@@ -138,7 +158,7 @@ class AdminController {
 }
 @Module({
   imports: [JwtModule.register({ secret: process.env.JWT_SECRET || "development-only-change-me", signOptions: { expiresIn: "8h" } })],
-  controllers: [HealthController, AuthController, ProduceController, EnquiryController, ArticleController, AdminController],
+  controllers: [HealthController, AuthController, ProduceController, EnquiryController, ArticleController, InsightsController, AdminController],
   providers: [PrismaService, AuthService, TokenGuard, RoleGuard]
 })
 export class AppModule {}
