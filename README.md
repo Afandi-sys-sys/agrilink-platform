@@ -4,7 +4,7 @@ AgriLink is an academic full-stack capstone MVP connecting farmers with produce 
 - JWT registration/login with FARMER, BUYER, EXTENSION_OFFICER and ADMIN roles; bcrypt password hashing.
 - Farmer produce listings: create, browse, search/filter, edit and delete with owner/admin checks.
 - Buyer enquiries with PENDING, ACCEPTED, DECLINED and COMPLETED lifecycle.
-- Extension-officer resources and administrator overview/user/moderation API.
+- Extension-officer resources, aggregated asking-price insights and administrator overview/user/moderation API.
 - Responsive React interface, SQLite + Prisma database and demo seed data.
 ## Stack
 React 18, TypeScript, Vite; NestJS 10; Prisma ORM; SQLite for local evaluation; JWT and bcrypt.
@@ -38,6 +38,7 @@ These are local demonstration credentials only. Change credentials and JWT_SECRE
 | GET | /api/enquiries/mine | Authenticated |
 | PATCH | /api/enquiries/:id/status | Listing farmer/Admin |
 | GET/POST | /api/articles | Public / Extension officer/Admin |
+| GET | /api/insights/prices | Public; aggregates active listing asking prices by crop/county/unit |
 | GET | /api/admin/overview, /api/admin/users | Admin |
 | DELETE | /api/admin/produce/:id | Admin |
 ## Documentation
