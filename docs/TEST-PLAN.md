@@ -1,6 +1,8 @@
 # Test and Acceptance Plan
 
 ## Automated checks
+The backend Vitest suite covers four pure business rules: public registration roles, listing ownership, enquiry eligibility and allowed enquiry status transitions. The GitHub Actions workflow also runs Prisma generate/push/seed and both application builds.
+
 Run `npm install`, `cp .env.example server/.env`, `npm run db:generate`, `npm run db:push`, `npm run db:seed`, `npm run test -w server`, then `npm run build`. Record actual output/date. Do not claim a check passed unless executed.
 
 ## Manual acceptance matrix
@@ -9,7 +11,7 @@ Run `npm install`, `cp .env.example server/.env`, `npm run db:generate`, `npm ru
 | T-01 | GET /api/health | HTTP 200, status ok |
 | T-02 | Register farmer | HTTP 201; token returned; password omitted |
 | T-03 | Duplicate email | HTTP 400 |
-| T-04 | Attempt ADMIN registration | Created role is FARMER, never ADMIN |
+| T-04 | Attempt ADMIN/EXTENSION_OFFICER self-registration | HTTP 400; privileged account is not created |
 | T-05 | Wrong password | HTTP 401 |
 | T-06 | Browse produce | HTTP 200; available listings only |
 | T-07 | Farmer creates listing | HTTP 201; authenticated farmer owns listing |
