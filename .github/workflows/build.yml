@@ -15,5 +15,7 @@ jobs:
       - run: npm install
       - run: cp .env.example server/.env
       - run: npm run db:generate
+      - run: npm run db:push
+      - run: npm run db:seed
       - run: npm run test -w server
       - run: npm run build
