@@ -2,13 +2,41 @@
 
 AgriLink is a full-stack agricultural marketplace MVP that connects farmers with produce buyers and provides agricultural learning resources.
 
+[![Live frontend](https://img.shields.io/badge/Frontend-Live-brightgreen)](https://agrilink-platform-wheat.vercel.app/)
+[![Backend API](https://img.shields.io/badge/Backend-Render-blue)](https://agrilink-platform-j8jy.onrender.com/api)
+[![Database](https://img.shields.io/badge/Database-Neon%20PostgreSQL-0080FF)](https://neon.tech/)
+
 ## Live application
 
-- **Frontend:** https://agrilink-platform-wheat.vercel.app/
-- **Backend API:** https://agrilink-platform-j8jy.onrender.com/api
-- **API health check:** https://agrilink-platform-j8jy.onrender.com/api/health
+| Component | URL |
+|---|---|
+| Web application | https://agrilink-platform-wheat.vercel.app/ |
+| Backend API | https://agrilink-platform-j8jy.onrender.com/api |
+| API health endpoint | https://agrilink-platform-j8jy.onrender.com/api/health |
 
-The frontend is hosted on Vercel, the NestJS API on Render, and the production database on Neon PostgreSQL. Render's free service may take a short time to wake after inactivity.
+The frontend is hosted on Vercel, the NestJS API on Render, and the production database on Neon PostgreSQL. A free Render service may take a short time to wake after inactivity.
+
+## Screenshots
+
+The screenshots below are the planned evidence gallery for the deployed application. Add real screenshots captured from the live application to the paths shown. Do not replace them with mockups or screenshots from a different project.
+
+### 1. Home page and produce marketplace
+
+![AgriLink home page and produce marketplace](docs/screenshots/agrilink-home.png)
+
+### 2. Farmer dashboard and produce listing
+
+![AgriLink farmer dashboard and produce listing](docs/screenshots/agrilink-farmer-dashboard.png)
+
+### 3. Buyer enquiries
+
+![AgriLink buyer enquiries](docs/screenshots/agrilink-buyer-enquiries.png)
+
+### 4. Agricultural learning hub
+
+![AgriLink agricultural learning hub](docs/screenshots/agrilink-learning-hub.png)
+
+**How to add the screenshots:** open the live frontend, navigate to each page, capture the actual screen, and save the PNG files using the exact filenames above inside `docs/screenshots/`. Then commit and push the images. On Windows, use `Win + Shift + S` to capture a selected area. Avoid including passwords, private email addresses, tokens, or other personal data in screenshots.
 
 ## Features
 
@@ -43,6 +71,7 @@ server/                 NestJS API
 server/prisma/          Prisma schema and seed
 server/src/             API modules and unit tests
 docs/                   Requirements, architecture, API and user guides
+docs/screenshots/       Application screenshots for this README
 .github/workflows/      Continuous integration
 ```
 
@@ -144,12 +173,6 @@ GitHub Actions runs the automated test and build checks for pushes and pull requ
 - [User guide](docs/USER-GUIDE.md)
 - [Capstone final report draft](docs/FINAL-REPORT.md)
 
-## Screenshot
-
-Add an authentic screenshot of the deployed application to `docs/screenshots/agrilink-home.png` and embed it here before final submission:
-
-`![AgriLink home page](docs/screenshots/agrilink-home.png)`
-
 ## Limitations and responsible use
 
 - This is an academic MVP, not a verified commodity exchange.
@@ -164,4 +187,3 @@ Add an authentic screenshot of the deployed application to `docs/screenshots/agr
 - **Vercel environment:** `VITE_API_URL=https://agrilink-platform-j8jy.onrender.com/api`.
 - **Render service root:** repository root; build command `npm install && npm run db:generate -w server && npm run build -w server`; start command `cd server && node dist/src/main.js`.
 - **Render secrets:** `DATABASE_URL`, `DIRECT_URL`, and a strong `JWT_SECRET`; configure `PORT` only if required by the hosting platform.
-
