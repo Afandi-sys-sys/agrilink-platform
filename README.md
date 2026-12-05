@@ -1,79 +1,55 @@
-# AgriLink
-
-**Smart Agriculture & Market Access Platform**
-
-AgriLink is a full-stack web application designed to connect smallholder farmers with produce buyers and agricultural support services. It aims to improve market access, make produce information easier to discover, and provide location-aware agricultural insights.
-
-## Project status
-
-🚧 **In development** — this repository is being built as an individual software engineering capstone project.
-
-## Planned user roles
-
-- **Farmer:** manage a farm profile and publish produce listings.
-- **Buyer:** discover produce, contact farmers, and submit purchase enquiries or orders.
-- **Extension officer:** publish agricultural information and guidance.
-- **Administrator:** manage users, moderate listings, and oversee platform activity.
-
-## Planned core features
-
-1. User registration, login, and role-based authorization.
-2. Farmer profiles and farm location records.
-3. Produce marketplace with search and filters.
-4. Purchase enquiries and order-status tracking.
-5. Market-price records with source, location, and date.
-6. Interactive map for farm and market locations.
-7. Agricultural knowledge centre.
-8. Administrative dashboard and moderation tools.
-
-## Technology stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Styling | Tailwind CSS |
-| Backend | NestJS, TypeScript |
-| Database | PostgreSQL |
-| ORM | Prisma |
-| Mapping | Leaflet, OpenStreetMap |
-| Authentication | JWT, bcrypt |
-| Testing | Jest, Playwright |
-| CI | GitHub Actions |
-
-## Planned repository structure
-
-```text
-agrilink-platform/
-├── frontend/
-├── backend/
-├── docs/
-├── .github/
-│   └── workflows/
-├── .gitignore
-└── README.md
+# AgriLink — Smart Agriculture & Market Access Platform
+AgriLink is an academic full-stack capstone MVP connecting farmers with produce buyers and providing agricultural learning resources.
+## Implemented MVP
+- JWT registration/login with FARMER, BUYER, EXTENSION_OFFICER and ADMIN roles; bcrypt password hashing.
+- Farmer produce listings: create, browse, search/filter, edit and delete with owner/admin checks.
+- Buyer enquiries with PENDING, ACCEPTED, DECLINED and COMPLETED lifecycle.
+- Extension-officer resources and administrator overview/user/moderation API.
+- Responsive React interface, SQLite + Prisma database and demo seed data.
+## Stack
+React 18, TypeScript, Vite; NestJS 10; Prisma ORM; SQLite for local evaluation; JWT and bcrypt.
+## Requirements
+Node.js 20+ and npm 10+.
+## Quick start (Windows Git Bash)
+```bash
+git clone https://github.com/Afandi-sys-sys/agrilink-platform.git
+cd agrilink-platform
+git checkout feature/agrilink-mvp
+cp .env.example server/.env
+npm install
+npm run db:generate
+npm run db:push
+npm run db:seed
+npm run dev
 ```
-
-## Getting started
-
-Installation and local development instructions will be added as the applications are implemented.
-
-## Project documentation
-
-The `docs/` directory will contain the requirements specification, architecture, database design, API documentation, test plan, and user guide.
-
-## Development principles
-
-- Keep secrets and environment files out of version control.
-- Validate inputs and enforce authorization on the backend.
-- Write tests for critical business rules.
-- Use small, meaningful commits and feature branches.
-- Document setup steps and design decisions.
-- Do not expose precise private farm locations without consent.
-
-## Data integrity
-
-Market prices and agricultural guidance must be labelled with their sources and dates. Manually entered or sample data must not be presented as verified live data.
-
-## Disclaimer
-
-AgriLink is an academic software project. Features and integrations will be described as implemented only after they have been built and tested.
+Frontend: http://localhost:5173. API: http://localhost:3000/api.
+If already cloned, switch to the branch and run `git pull origin feature/agrilink-mvp`.
+## Demo accounts
+All demo accounts use password `AgriLinkDemo123!`: admin@agrilink.local, farmer@agrilink.local, buyer@agrilink.local, extension@agrilink.local.
+These are local demonstration credentials only. Change credentials and JWT_SECRET before deployment. Seeded listings are illustrative, not live market offers or verified market prices.
+## API routes
+| Method | Route | Access |
+|---|---|---|
+| GET | /api/health | Public |
+| POST | /api/auth/register, /api/auth/login | Public |
+| GET | /api/produce, /api/produce/:id | Public |
+| POST/PATCH/DELETE | /api/produce | Farmer/Admin; update/delete owner/Admin |
+| POST | /api/enquiries/:produceId | Buyer |
+| GET | /api/enquiries/mine | Authenticated |
+| PATCH | /api/enquiries/:id/status | Listing farmer/Admin |
+| GET/POST | /api/articles | Public / Extension officer/Admin |
+| GET | /api/admin/overview, /api/admin/users | Admin |
+| DELETE | /api/admin/produce/:id | Admin |
+## Documentation
+- [Requirements](docs/REQUIREMENTS.md)
+- [Architecture and data model](docs/ARCHITECTURE.md)
+- [API reference](docs/API.md)
+- [Test and acceptance plan](docs/TEST-PLAN.md)
+- [User guide](docs/USER-GUIDE.md)
+## Important notes
+- Public registration creates farmer or buyer accounts only; privileged accounts must be provisioned by an administrator.
+- SQLite is used for a zero-service local demo. Production should use PostgreSQL, migrations, HTTPS, rate limiting, backups and secure secrets.
+- Asking prices are user-entered listing prices, not official market-price data. The MVP does not process payments or guarantee transactions.
+- Do not enter sensitive exact farm/home coordinates into public listings.
+## Status
+Implementation is on `feature/agrilink-mvp`. Run the build and acceptance checks before submission; unexecuted checks must not be reported as passing.
