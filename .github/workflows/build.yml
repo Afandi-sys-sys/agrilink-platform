@@ -14,5 +14,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm install
+      - run: cp .env.example server/.env
       - run: npm run db:generate
+      - run: npm run test -w server
       - run: npm run build
