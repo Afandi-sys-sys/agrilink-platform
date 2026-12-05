@@ -15,7 +15,7 @@ Node.js 20+ and npm 10+.
 git clone https://github.com/Afandi-sys-sys/agrilink-platform.git
 cd agrilink-platform
 git checkout feature/agrilink-mvp
-cp .env.example .env
+cp .env.example server/.env
 npm install
 npm run db:generate
 npm run db:push
