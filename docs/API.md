@@ -22,6 +22,9 @@ Base URL: http://localhost:3000/api. Protected routes require `Authorization: Be
 - `GET /articles` — public.
 - `POST /articles` — EXTENSION_OFFICER/ADMIN; `{ title, category, summary, content }`.
 
+## Market insights
+- `GET /insights/prices` — public aggregation of active AgriLink listing asking prices, grouped by crop, county and unit. These are user-entered asking prices, not official market rates.
+
 ## Administration
 - `GET /admin/overview`, `GET /admin/users`, `DELETE /admin/produce/:id` — ADMIN only.
 
