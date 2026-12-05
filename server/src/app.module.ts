@@ -35,7 +35,7 @@ class RegisterDto {
   @IsString() @MinLength(8) password!: string;
   @IsOptional() @IsString() phone?: string;
   @IsOptional() @IsString() county?: string;
-  @IsOptional() @IsIn(["FARMER","BUYER","EXTENSION_OFFICER"]) role?: string;
+  @IsOptional() @IsIn(["FARMER","BUYER"]) role?: string;
 }
 class LoginDto { @IsEmail() email!: string; @IsString() password!: string; }
 class ProduceDto {
