@@ -25,6 +25,7 @@ Small-scale producers may struggle to reach buyers and communicate available pro
 | FR-08 | Extension officer publishes learning resources. | Should |
 | FR-09 | Public reads resources. | Should |
 | FR-10 | Admin views summary/users and moderates listings. | Should |
+| FR-11 | Visitors view indicative asking-price summaries calculated from active listings. | Should |
 
 ## Non-functional requirements
 - Security: backend authorization, password hashing, input validation and no public privileged-role registration.
