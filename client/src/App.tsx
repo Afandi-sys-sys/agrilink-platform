@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import axios from "axios";
 import { Sprout, Search, MapPin, ShoppingBasket, BookOpen, LogIn, UserPlus, Plus, X, Leaf, Menu, LogOut, Send, LayoutDashboard, CheckCircle2 } from "lucide-react";
 const API = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
@@ -18,7 +19,7 @@ export default function App() {
  useEffect(()=>{load();},[search,county,crop]);
  function flash(s:string){setNotice(s);setTimeout(()=>setNotice(""),3500);}
  function logout(){localStorage.removeItem("agrilink_token");localStorage.removeItem("agrilink_user");setToken("");setUser(null);flash("You have signed out.");}
- async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);try{
+ async function submit(e:FormEvent){e.preventDefault();setBusy(true);try{
   if(modal==="login"||modal==="register"){const r=await http.post(`/auth/${modal}`,form);setToken(r.data.accessToken);setUser(r.data.user);localStorage.setItem("agrilink_token",r.data.accessToken);localStorage.setItem("agrilink_user",JSON.stringify(r.data.user));flash("Welcome to AgriLink.");}
   if(modal==="listing"){await http.post("/produce",form,{headers});flash("Your produce listing is live.");await load();}
   if(modal==="enquiry"&&selected){await http.post(`/enquiries/${selected.id}`,form,{headers});flash("Enquiry sent to the farmer.");}
