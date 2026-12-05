@@ -98,7 +98,7 @@ class ProduceController {
   }
   @Delete(":id") @UseGuards(TokenGuard) async remove(@Req() req: any, @Param("id") id: string) {
     const item = await this.db.produce.findUnique({ where: { id } }); if (!item) throw new NotFoundException();
-    if (item.farmerId !== req.user.sub && req.user.role !== "ADMIN") throw new ForbiddenException();
+    if (!canManageListing(req.user.sub, item.farmerId, req.user.role)) throw new ForbiddenException();
     await this.db.produce.delete({ where: { id } }); return { message: "Listing deleted" };
   }
 }
