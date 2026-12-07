@@ -171,7 +171,7 @@ GitHub Actions runs the automated test and build checks for pushes and pull requ
 - [API reference](docs/API.md)
 - [Test and acceptance plan](docs/TEST-PLAN.md)
 - [User guide](docs/USER-GUIDE.md)
-- [Capstone final report draft](docs/FINAL-REPORT.md)
+
 
 ## Limitations and responsible use
 
@@ -187,3 +187,12 @@ GitHub Actions runs the automated test and build checks for pushes and pull requ
 - **Vercel environment:** `VITE_API_URL=https://agrilink-platform-j8jy.onrender.com/api`.
 - **Render service root:** repository root; build command `npm install && npm run db:generate -w server && npm run build -w server`; start command `cd server && node dist/src/main.js`.
 - **Render secrets:** `DATABASE_URL`, `DIRECT_URL`, and a strong `JWT_SECRET`; configure `PORT` only if required by the hosting platform.
+=======
+## Important notes
+- Public registration creates farmer or buyer accounts only; privileged accounts must be provisioned by an administrator.
+- SQLite is used for a zero-service local demo. Production should use PostgreSQL, migrations, HTTPS, rate limiting, backups and secure secrets.
+- Asking prices are user-entered listing prices, not official market-price data. The MVP does not process payments or guarantee transactions.
+- Do not enter sensitive exact farm/home coordinates into public listings.
+## Status
+Implementation is on `feature/agrilink-mvp`. Run the build and acceptance checks before submission; unexecuted checks must not be reported as passing.
+
