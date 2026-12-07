@@ -47,7 +47,6 @@ These are local demonstration credentials only. Change credentials and JWT_SECRE
 - [API reference](docs/API.md)
 - [Test and acceptance plan](docs/TEST-PLAN.md)
 - [User guide](docs/USER-GUIDE.md)
-- [Capstone final report draft](docs/FINAL-REPORT.md)
 ## Important notes
 - Public registration creates farmer or buyer accounts only; privileged accounts must be provisioned by an administrator.
 - SQLite is used for a zero-service local demo. Production should use PostgreSQL, migrations, HTTPS, rate limiting, backups and secure secrets.
