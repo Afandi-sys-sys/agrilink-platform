@@ -36,7 +36,7 @@ The screenshots below are the planned evidence gallery for the deployed applicat
 
 ![AgriLink agricultural learning hub](docs/screenshots/agrilink-learning-hub.png)
 
-**How to add the screenshots:** open the live frontend, navigate to each page, capture the actual screen, and save the PNG files using the exact filenames above inside `docs/screenshots/`. Then commit and push the images. On Windows, use `Win + Shift + S` to capture a selected area. Avoid including passwords, private email addresses, tokens, or other personal data in screenshots.
+
 
 ## Features
 
