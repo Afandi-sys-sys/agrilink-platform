@@ -35,11 +35,15 @@ The screenshots below are the planned evidence gallery for the deployed applicat
 
 ### 3. Buyer enquiries
 
-![AgriLink buyer enquiries](docs/screenshots/agrilink-buyer-enquiries.png)
+![AgriLink buyer enquiries]
+<img width="1356" height="610" alt="image" src="https://github.com/user-attachments/assets/bd02d9a5-e336-4fee-8ed6-2ae7f309757f" />
+
 
 ### 4. Agricultural learning hub
 
-![AgriLink agricultural learning hub](docs/screenshots/agrilink-learning-hub.png)
+![AgriLink agricultural learning hub]
+<img width="1363" height="608" alt="image" src="https://github.com/user-attachments/assets/f8181d88-6d3f-4f68-97b3-9dc0204faeec" />
+<img width="1366" height="608" alt="image" src="https://github.com/user-attachments/assets/55101adf-c86f-470d-bcc6-b48a9179fd52" />
 
 
 
