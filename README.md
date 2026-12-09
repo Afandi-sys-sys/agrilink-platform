@@ -1,3 +1,4 @@
+<img width="1366" height="606" alt="Screenshot 2026-12-07 181902" src="https://github.com/user-attachments/assets/bda21ff1-f9fc-4b06-89ea-06d7df692c3a" />
 # AgriLink — Smart Agriculture & Market Access Platform
 
 AgriLink is a full-stack agricultural marketplace MVP that connects farmers with produce buyers and provides agricultural learning resources.
@@ -22,7 +23,9 @@ The screenshots below are the planned evidence gallery for the deployed applicat
 
 ### 1. Home page and produce marketplace
 
-![AgriLink home page and produce marketplace](docs/screenshots/agrilink-home.png)
+![AgriLink home page and produce marketplace]
+<img width="1366" height="606" alt="image" src="https://github.com/user-attachments/assets/59d21ed6-0775-4008-8536-50cb5876b5fe" />
+
 
 ### 2. Farmer dashboard and produce listing
 
