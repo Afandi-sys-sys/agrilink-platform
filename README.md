@@ -18,7 +18,7 @@ The frontend is hosted on Vercel, the NestJS API on Render, and the production d
 
 ## Screenshots
 
-The screenshots below are the planned evidence gallery for the deployed application. Add real screenshots captured from the live application to the paths shown. Do not replace them with mockups or screenshots from a different project.
+The screenshots below are the planned evidence gallery for the deployed application. Add real screenshots captured from the live application to the paths shown. 
 
 ### 1. Home page and produce marketplace
 
