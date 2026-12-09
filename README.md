@@ -214,12 +214,18 @@ These are manual acceptance tests, not automated end-to-end tests.
 ## 9. Screenshots evidences
 
 ![AgriLink home page]<img width="1366" height="606" alt="image" src="https://github.com/user-attachments/assets/59d21ed6-0775-4008-8536-50cb5876b5fe" />
+
 ![Agrilink farmer dashboard]<img width="1366" height="612" alt="image" src="https://github.com/user-attachments/assets/376e3a6a-eaac-46d5-a8d5-27bcf6ac38bd" />
 <img width="693" height="597" alt="image" src="https://github.com/user-attachments/assets/b324e629-4c6b-4b9e-8ec8-9346abb61392" />
+
 ![Agrilink buyer enquiries]<img width="1356" height="610" alt="image" src="https://github.com/user-attachments/assets/bd02d9a5-e336-4fee-8ed6-2ae7f309757f" />
+
 ![Agrilink learning hub]<img width="1363" height="608" alt="image" src="https://github.com/user-attachments/assets/f8181d88-6d3f-4f68-97b3-9dc0204faeec" />
 <img width="1366" height="608" alt="image" src="https://github.com/user-attachments/assets/55101adf-c86f-470d-bcc6-b48a9179fd52" />
 
+![Agrilink administrator dashboard]<img width="1366" height="608" alt="agrilink-admin-dashboard" src="https://github.com/user-attachments/assets/c4bd085d-88ef-4d47-b9a2-65381c4a217f" />
+
+<img width="1362" height="609" alt="agrilink-extension-dashboard" src="https://github.com/user-attachments/assets/74b1ddcd-ab2c-4eed-ab92-db012cd8d0a9" />
 
 
 ## 10. Deployment Configuration
