@@ -28,7 +28,10 @@ The screenshots below are the planned evidence gallery for the deployed applicat
 
 ### 2. Farmer dashboard and produce listing
 
-![AgriLink farmer dashboard and produce listing](docs/screenshots/agrilink-farmer-dashboard.png)
+![AgriLink farmer dashboard and produce listing]                                                                                      <img width="1366" height="612" alt="image" src="https://github.com/user-attachments/assets/376e3a6a-eaac-46d5-a8d5-27bcf6ac38bd" />
+<img width="693" height="597" alt="image" src="https://github.com/user-attachments/assets/b324e629-4c6b-4b9e-8ec8-9346abb61392" />
+
+
 
 ### 3. Buyer enquiries
 
