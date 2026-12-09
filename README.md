@@ -20,18 +20,47 @@ The frontend is deployed on Vercel, the NestJS backend on Render, and the produc
 
 ## 2. Project Features
 
-- User registration and authentication using JWT and bcrypt password hashing.
-- Role-based access control for FARMER, BUYER, EXTENSION_OFFICER and ADMIN.
-- Farmer produce management, including creating, viewing, editing and deleting listings.
-- Produce browsing by buyers.
-- Buyer-to-farmer enquiries.
-- Enquiry status management: PENDING, ACCEPTED, DECLINED and COMPLETED.
-- Agricultural learning articles for users.
-- Agricultural price insights based on user-submitted listings.
-- Administrative overview and management capabilities.
-- Responsive React user interface.
+The screenshots below are the planned evidence gallery for the deployed application. Add real screenshots captured from the live application to the paths shown. 
 
-## 3. Technology Stack
+### 1. Home page and produce marketplace
+
+![AgriLink home page and produce marketplace]
+<img width="1366" height="606" alt="image" src="https://github.com/user-attachments/assets/59d21ed6-0775-4008-8536-50cb5876b5fe" />
+
+
+### 2. Farmer dashboard and produce listing
+
+![AgriLink farmer dashboard and produce listing]                                                                                      <img width="1366" height="612" alt="image" src="https://github.com/user-attachments/assets/376e3a6a-eaac-46d5-a8d5-27bcf6ac38bd" />
+<img width="693" height="597" alt="image" src="https://github.com/user-attachments/assets/b324e629-4c6b-4b9e-8ec8-9346abb61392" />
+
+
+
+### 3. Buyer enquiries
+
+![AgriLink buyer enquiries]
+<img width="1356" height="610" alt="image" src="https://github.com/user-attachments/assets/bd02d9a5-e336-4fee-8ed6-2ae7f309757f" />
+
+
+### 4. Agricultural learning hub
+
+![AgriLink agricultural learning hub]
+<img width="1363" height="608" alt="image" src="https://github.com/user-attachments/assets/f8181d88-6d3f-4f68-97b3-9dc0204faeec" />
+<img width="1366" height="608" alt="image" src="https://github.com/user-attachments/assets/55101adf-c86f-470d-bcc6-b48a9179fd52" />
+
+
+
+## Features
+
+- Account registration and JWT login with bcrypt password hashing.
+- Role-based access for FARMER, BUYER, EXTENSION_OFFICER and ADMIN.
+- Farmer produce listings: create, browse, search/filter, edit and delete, with ownership checks.
+- Buyer enquiries with PENDING, ACCEPTED, DECLINED and COMPLETED statuses.
+- Extension-officer agricultural learning articles.
+- Asking-price insights aggregated from active user listings (not official market-price data).
+- Admin overview, user listing and produce moderation endpoints.
+- Responsive React interface.
+
+## Technology stack
 
 | Layer | Technology |
 |---|---|
