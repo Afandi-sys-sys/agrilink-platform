@@ -1,55 +1,37 @@
 # AgriLink — Smart Agriculture & Market Access Platform
 
-AgriLink is a full-stack agricultural marketplace MVP that connects farmers with produce buyers and provides agricultural learning resources.
+AgriLink is a full-stack agricultural marketplace that connects farmers with produce buyers and provides agricultural learning resources. It helps farmers advertise available produce, enables buyers to make enquiries, and gives users access to agricultural educational content.
 
-[![Live frontend](https://img.shields.io/badge/Frontend-Live-brightgreen)](https://agrilink-platform-wheat.vercel.app/)
-[![Backend API](https://img.shields.io/badge/Backend-Render-blue)](https://agrilink-platform-j8jy.onrender.com/api)
+[![Frontend](https://img.shields.io/badge/Frontend-Vercel-brightgreen)](https://agrilink-platform-wheat.vercel.app/)
+[![Backend](https://img.shields.io/badge/Backend-Render-blue)](https://agrilink-platform-j8jy.onrender.com/api)
 [![Database](https://img.shields.io/badge/Database-Neon%20PostgreSQL-0080FF)](https://neon.tech/)
 
-## Live application
+## 1. Live Application
 
 | Component | URL |
 |---|---|
-| Web application | https://agrilink-platform-wheat.vercel.app/ |
+| Frontend | https://agrilink-platform-wheat.vercel.app/ |
 | Backend API | https://agrilink-platform-j8jy.onrender.com/api |
-| API health endpoint | https://agrilink-platform-j8jy.onrender.com/api/health |
+| API health check | https://agrilink-platform-j8jy.onrender.com/api/health |
+| Produce API | https://agrilink-platform-j8jy.onrender.com/api/produce |
+| Articles API | https://agrilink-platform-j8jy.onrender.com/api/articles |
 
-The frontend is hosted on Vercel, the NestJS API on Render, and the production database on Neon PostgreSQL. A free Render service may take a short time to wake after inactivity.
+The frontend is deployed on Vercel, the NestJS backend on Render, and the production database is hosted on Neon PostgreSQL.
 
-## Screenshots
+## 2. Project Features
 
-The screenshots below are the planned evidence gallery for the deployed application. Add real screenshots captured from the live application to the paths shown. Do not replace them with mockups or screenshots from a different project.
+- User registration and authentication using JWT and bcrypt password hashing.
+- Role-based access control for FARMER, BUYER, EXTENSION_OFFICER and ADMIN.
+- Farmer produce management, including creating, viewing, editing and deleting listings.
+- Produce browsing by buyers.
+- Buyer-to-farmer enquiries.
+- Enquiry status management: PENDING, ACCEPTED, DECLINED and COMPLETED.
+- Agricultural learning articles for users.
+- Agricultural price insights based on user-submitted listings.
+- Administrative overview and management capabilities.
+- Responsive React user interface.
 
-### 1. Home page and produce marketplace
-
-![AgriLink home page and produce marketplace](docs/screenshots/agrilink-home.png)
-
-### 2. Farmer dashboard and produce listing
-
-![AgriLink farmer dashboard and produce listing](docs/screenshots/agrilink-farmer-dashboard.png)
-
-### 3. Buyer enquiries
-
-![AgriLink buyer enquiries](docs/screenshots/agrilink-buyer-enquiries.png)
-
-### 4. Agricultural learning hub
-
-![AgriLink agricultural learning hub](docs/screenshots/agrilink-learning-hub.png)
-
-**How to add the screenshots:** open the live frontend, navigate to each page, capture the actual screen, and save the PNG files using the exact filenames above inside `docs/screenshots/`. Then commit and push the images. On Windows, use `Win + Shift + S` to capture a selected area. Avoid including passwords, private email addresses, tokens, or other personal data in screenshots.
-
-## Features
-
-- Account registration and JWT login with bcrypt password hashing.
-- Role-based access for FARMER, BUYER, EXTENSION_OFFICER and ADMIN.
-- Farmer produce listings: create, browse, search/filter, edit and delete, with ownership checks.
-- Buyer enquiries with PENDING, ACCEPTED, DECLINED and COMPLETED statuses.
-- Extension-officer agricultural learning articles.
-- Asking-price insights aggregated from active user listings (not official market-price data).
-- Admin overview, user listing and produce moderation endpoints.
-- Responsive React interface.
-
-## Technology stack
+## 3. Technology Stack
 
 | Layer | Technology |
 |---|---|
@@ -59,140 +41,266 @@ The screenshots below are the planned evidence gallery for the deployed applicat
 | ORM | Prisma 6 |
 | Authentication | JWT, bcryptjs |
 | Validation | class-validator, class-transformer |
-| Tests | Vitest |
-| Hosting | Vercel (frontend), Render (API), Neon (database) |
+| Automated testing | Vitest |
+| Frontend hosting | Vercel |
+| Backend hosting | Render |
+| Database hosting | Neon |
 | CI | GitHub Actions |
 
-## Repository structure
+## 4. Repository Structure
 
 ```text
-client/                 React + Vite frontend
-server/                 NestJS API
-server/prisma/          Prisma schema and seed
-server/src/             API modules and unit tests
-docs/                   Requirements, architecture, API and user guides
-docs/screenshots/       Application screenshots for this README
-.github/workflows/      Continuous integration
+client/                 React and Vite frontend
+server/                 NestJS backend API
+server/prisma/          Prisma schema and seed script
+server/src/             Backend modules and tests
+docs/                   Project documentation
+docs/screenshots/       Application screenshots
+.github/workflows/      GitHub Actions workflows
 ```
 
-## Requirements
+## 5. Installation and Local Setup
+
+### Requirements
 
 - Node.js 20 or later
 - npm 10 or later
-- A PostgreSQL database for local development (Neon is suitable)
+- PostgreSQL database
 
-## Local setup
-
-1. Clone the repository and use the deployment branch:
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/Afandi-sys-sys/agrilink-platform.git
+
 cd agrilink-platform
+
 git checkout feature/production-deployment
+
 npm install
 ```
 
-2. Create the backend environment file:
+### Step 2: Configure backend environment variables
 
-```bash
-cp .env.example server/.env
+Create `server/.env` and configure:
+
+```env
+DATABASE_URL="your-postgresql-pooled-connection"
+DIRECT_URL="your-postgresql-direct-connection"
+JWT_SECRET="your-strong-private-secret"
+DEMO_PASSWORD="your-private-demo-password"
+PORT=3000
 ```
 
-3. Edit `server/.env` and set real PostgreSQL connection strings and a strong JWT secret. Use the pooled Neon connection for `DATABASE_URL` and the direct connection for `DIRECT_URL`. Never commit `.env` or share its values.
+Never commit environment files or publish database credentials, JWT secrets or demo passwords.
 
-4. Generate Prisma Client, apply the schema to your development database, seed demo data, and start both apps:
+### Step 3: Configure the frontend
+
+Create `client/.env.local`:
+
+```env
+VITE_API_URL="http://localhost:3000/api"
+```
+
+### Step 4: Generate Prisma Client and prepare the database
 
 ```bash
 npm run db:generate
 npm run db:push
+```
+
+### Step 5: Seed demonstration data
+
+```bash
 npm run db:seed
+```
+
+The seed script requires `DEMO_PASSWORD` to be configured in the backend environment.
+
+### Step 6: Start the application
+
+```bash
 npm run dev
 ```
 
+Local application addresses:
+
 - Frontend: http://localhost:5173
-- API: http://localhost:3000/api
+- Backend API: http://localhost:3000/api
 
-For a production database, use migrations and a reviewed deployment process rather than casually running schema changes against live data.
+Use a separate development database when testing schema changes. Do not run development database commands against production without reviewing the impact.
 
-## Environment variables
+## 6. Demonstration Accounts
 
-The root `.env.example` documents the required variables. The backend reads `DATABASE_URL`, `DIRECT_URL`, `JWT_SECRET` and `PORT`. The Vite frontend reads `VITE_API_URL`; set it to the API base URL including `/api`.
-
-## Demo accounts
-
-The seed script creates local demonstration accounts:
+The seed script provisions the following demonstration accounts:
 
 | Role | Email |
 |---|---|
-| Admin | admin@agrilink.local |
+| Administrator | admin@agrilink.local |
 | Farmer | farmer@agrilink.local |
 | Buyer | buyer@agrilink.local |
-| Extension officer | extension@agrilink.local |
+| Extension Officer | extension@agrilink.local |
 
-Seed password: `AgriLinkDemo123!`
+All four accounts use the private password configured through `DEMO_PASSWORD` when the accounts are initially created.
 
-These credentials are for controlled demonstration only. Do not use them as production credentials. Change the JWT secret and remove or rotate demo accounts before real-world use. Seeded listings and asking prices are illustrative.
+The password is deliberately not published in this repository.
 
-## API overview
+These accounts are for controlled academic demonstration. Rotate or disable demonstration credentials before real-world use.
 
-| Method | Route | Access |
+## 7. API Overview
+
+| Method | Endpoint | Access |
 |---|---|---|
 | GET | `/api/health` | Public |
-| POST | `/api/auth/register`, `/api/auth/login` | Public |
-| GET | `/api/produce`, `/api/produce/:id` | Public |
-| POST/PATCH/DELETE | `/api/produce` | Farmer/Admin; owner or Admin for edits/deletes |
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/produce` | Public |
+| GET | `/api/produce/:id` | Public |
+| POST | `/api/produce` | Farmer/Admin |
+| PATCH | `/api/produce/:id` | Listing owner/Admin |
+| DELETE | `/api/produce/:id` | Listing owner/Admin |
 | POST | `/api/enquiries/:produceId` | Buyer |
 | GET | `/api/enquiries/mine` | Authenticated |
 | PATCH | `/api/enquiries/:id/status` | Listing farmer/Admin |
-| GET/POST | `/api/articles` | Public / Extension officer or Admin |
+| GET | `/api/articles` | Public |
+| POST | `/api/articles` | Extension Officer/Admin |
 | GET | `/api/insights/prices` | Public |
-| GET | `/api/admin/overview`, `/api/admin/users` | Admin |
+| GET | `/api/admin/overview` | Admin |
+| GET | `/api/admin/users` | Admin |
 | DELETE | `/api/admin/produce/:id` | Admin |
 
-See [docs/API.md](docs/API.md) for details.
+For further information, see [API Documentation](docs/API.md).
 
-## Testing and quality checks
+## 8. Testing and Quality Assurance
 
-Run the backend unit tests and production builds:
+### Automated tests
+
+The backend Vitest unit test suite was executed successfully.
+
+The tests cover important application rules, including:
+
+- Farmer and buyer registration restrictions.
+- Listing ownership and administrative permissions.
+- Buyer enquiry authorization.
+- Supported enquiry status updates.
+
+Run the automated checks using:
 
 ```bash
 npm test
 npm run build
 ```
 
-The current automated Vitest suite covers key domain authorization and enquiry workflow rules. Before submission, also perform the live acceptance checks in [docs/TEST-PLAN.md](docs/TEST-PLAN.md), including registration/login, farmer listing creation, buyer enquiry submission, role restrictions and persistence after a refresh. Do not describe manual checks as automated end-to-end tests.
+### Live application acceptance testing
 
-GitHub Actions runs the automated test and build checks for pushes and pull requests.
+The following workflows were manually tested on the deployed application:
 
-## Documentation
+| Test | Result |
+|---|---|
+| Backend health endpoint | Passed |
+| Production database connectivity | Passed |
+| Produce API retrieval | Passed |
+| Articles API retrieval | Passed |
+| Farmer dashboard access | Passed |
+| Creating a new produce listing | Passed |
+| Buyer browsing produce | Passed |
+| Buyer submitting an enquiry | Passed |
+| Extension Officer dashboard access | Passed |
+| Administrator dashboard access | Passed |
+| Farmer updating an enquiry | Passed |
+| Buyer viewing the updated enquiry status | Passed |
+
+These are manual acceptance tests, not automated end-to-end tests.
+
+## 9. Screenshots
+
+Add genuine screenshots captured from the deployed application in `docs/screenshots/`.
+
+Recommended evidence:
+
+1. `agrilink-home.png` — Home page and produce marketplace.
+2. `agrilink-farmer-dashboard.png` — Farmer dashboard and produce listings.
+3. `agrilink-buyer-enquiries.png` — Buyer enquiry interface.
+4. `agrilink-learning-hub.png` — Agricultural learning articles.
+5. `agrilink-admin-dashboard.png` — Administrator dashboard.
+
+Insert screenshots into this README using:
+
+```markdown
+![AgriLink home page](docs/screenshots/agrilink-home.png)
+```
+
+Capture real application screens. Do not use mockups or screenshots from another project. Remove private information and passwords before committing screenshots.
+
+## 10. Deployment Configuration
+
+### Vercel — Frontend
+
+- Root directory: `client`
+- Build command: `npm run build`
+- Output directory: `dist`
+- Environment variable:
+
+```env
+VITE_API_URL=https://agrilink-platform-j8jy.onrender.com/api
+```
+
+### Render — Backend
+
+- Root directory: repository root
+- Build command:
+
+```bash
+npm install && npm run db:generate -w server && npm run build -w server
+```
+
+- Start command:
+
+```bash
+cd server && node dist/src/main.js
+```
+
+Configure these private environment variables in Render:
+
+- `DATABASE_URL`
+- `DIRECT_URL`
+- `JWT_SECRET`
+
+### Neon — Database
+
+The production application uses PostgreSQL hosted on Neon.
+
+The Prisma schema uses the PostgreSQL provider and reads its database connection settings from environment variables.
+
+## 11. Project Documentation
 
 - [Requirements](docs/REQUIREMENTS.md)
-- [Architecture and data model](docs/ARCHITECTURE.md)
-- [API reference](docs/API.md)
-- [Test and acceptance plan](docs/TEST-PLAN.md)
-- [User guide](docs/USER-GUIDE.md)
+- [Architecture and Data Model](docs/ARCHITECTURE.md)
+- [API Documentation](docs/API.md)
+- [Testing and Acceptance Plan](docs/TEST-PLAN.md)
+- [User Guide](docs/USER-GUIDE.md)
 
+## 12. Limitations and Future Improvements
 
-## Limitations and responsible use
+AgriLink is an academic minimum viable product (MVP).
 
-- This is an academic MVP, not a verified commodity exchange.
-- Asking prices are user-entered listing prices, not official or independently verified market prices.
-- The application does not process payments or guarantee fulfilment of transactions.
-- Avoid publishing precise farm or home coordinates.
-- A production rollout should add rate limiting, stronger audit logging, monitored backups, managed secrets, and a reviewed migration strategy.
+Potential future improvements include:
 
-## Deployment configuration
+- Integrating verified agricultural market-price information.
+- Adding secure payment integration.
+- Introducing notifications for buyer and farmer enquiries.
+- Improving administrative reporting and analytics.
+- Implementing stronger audit logging and monitoring.
+- Adding automated end-to-end tests.
+- Improving production backup and database migration procedures.
 
-- **Vercel root directory:** `client`; build command `npm run build`; output directory `dist`.
-- **Vercel environment:** `VITE_API_URL=https://agrilink-platform-j8jy.onrender.com/api`.
-- **Render service root:** repository root; build command `npm install && npm run db:generate -w server && npm run build -w server`; start command `cd server && node dist/src/main.js`.
-- **Render secrets:** `DATABASE_URL`, `DIRECT_URL`, and a strong `JWT_SECRET`; configure `PORT` only if required by the hosting platform.
-=======
-## Important notes
-- Public registration creates farmer or buyer accounts only; privileged accounts must be provisioned by an administrator.
-- SQLite is used for a zero-service local demo. Production should use PostgreSQL, migrations, HTTPS, rate limiting, backups and secure secrets.
-- Asking prices are user-entered listing prices, not official market-price data. The MVP does not process payments or guarantee transactions.
-- Do not enter sensitive exact farm/home coordinates into public listings.
-## Status
-Implementation is on `feature/agrilink-mvp`. Run the build and acceptance checks before submission; unexecuted checks must not be reported as passing.
+Asking prices are user-entered listing prices and should not be interpreted as official or independently verified market prices. The application does not process payments or guarantee transaction fulfilment.
 
+## 13. Project Status
+
+The AgriLink application has been deployed successfully, and its main user workflows have been manually tested on the live environment.
+
+The production frontend, backend and PostgreSQL database are operational.
+
+**Repository:** https://github.com/Afandi-sys-sys/agrilink-platform
+
+**Active deployment branch:** `feature/production-deployment`
