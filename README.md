@@ -18,36 +18,6 @@ AgriLink is a full-stack agricultural marketplace that connects farmers with pro
 
 The frontend is deployed on Vercel, the NestJS backend on Render, and the production database is hosted on Neon PostgreSQL.
 
-## 2. Project Features
-
-The screenshots below are the planned evidence gallery for the deployed application. Add real screenshots captured from the live application to the paths shown. 
-
-### 1. Home page and produce marketplace
-
-![AgriLink home page and produce marketplace]
-<img width="1366" height="606" alt="image" src="https://github.com/user-attachments/assets/59d21ed6-0775-4008-8536-50cb5876b5fe" />
-
-
-### 2. Farmer dashboard and produce listing
-
-![AgriLink farmer dashboard and produce listing]                                                                                      <img width="1366" height="612" alt="image" src="https://github.com/user-attachments/assets/376e3a6a-eaac-46d5-a8d5-27bcf6ac38bd" />
-<img width="693" height="597" alt="image" src="https://github.com/user-attachments/assets/b324e629-4c6b-4b9e-8ec8-9346abb61392" />
-
-
-
-### 3. Buyer enquiries
-
-![AgriLink buyer enquiries]
-<img width="1356" height="610" alt="image" src="https://github.com/user-attachments/assets/bd02d9a5-e336-4fee-8ed6-2ae7f309757f" />
-
-
-### 4. Agricultural learning hub
-
-![AgriLink agricultural learning hub]
-<img width="1363" height="608" alt="image" src="https://github.com/user-attachments/assets/f8181d88-6d3f-4f68-97b3-9dc0204faeec" />
-<img width="1366" height="608" alt="image" src="https://github.com/user-attachments/assets/55101adf-c86f-470d-bcc6-b48a9179fd52" />
-
-
 
 ## Features
 
@@ -60,7 +30,7 @@ The screenshots below are the planned evidence gallery for the deployed applicat
 - Admin overview, user listing and produce moderation endpoints.
 - Responsive React interface.
 
-## Technology stack
+##2. Technology stack
 
 | Layer | Technology |
 |---|---|
@@ -76,7 +46,7 @@ The screenshots below are the planned evidence gallery for the deployed applicat
 | Database hosting | Neon |
 | CI | GitHub Actions |
 
-## 4. Repository Structure
+## 3. Repository Structure
 
 ```text
 client/                 React and Vite frontend
@@ -88,7 +58,7 @@ docs/screenshots/       Application screenshots
 .github/workflows/      GitHub Actions workflows
 ```
 
-## 5. Installation and Local Setup
+## 4. Installation and Local Setup
 
 ### Requirements
 
@@ -158,7 +128,7 @@ Local application addresses:
 
 Use a separate development database when testing schema changes. Do not run development database commands against production without reviewing the impact.
 
-## 6. Demonstration Accounts
+## 5. Demonstration Accounts
 
 The seed script provisions the following demonstration accounts:
 
@@ -175,7 +145,7 @@ The password is deliberately not published in this repository.
 
 These accounts are for controlled academic demonstration. Rotate or disable demonstration credentials before real-world use.
 
-## 7. API Overview
+## 6. API Overview
 
 | Method | Endpoint | Access |
 |---|---|---|
@@ -199,7 +169,7 @@ These accounts are for controlled academic demonstration. Rotate or disable demo
 
 For further information, see [API Documentation](docs/API.md).
 
-## 8. Testing and Quality Assurance
+## 7. Testing and Quality Assurance
 
 ### Automated tests
 
@@ -240,7 +210,9 @@ The following workflows were manually tested on the deployed application:
 
 These are manual acceptance tests, not automated end-to-end tests.
 
-## 9. Screenshots evidences
+## 8. Screenshots evidences
+
+The screenshots below are the planned evidence gallery for the deployed application.
 
 ![AgriLink home page]<img width="1366" height="606" alt="image" src="https://github.com/user-attachments/assets/59d21ed6-0775-4008-8536-50cb5876b5fe" />
 
@@ -257,7 +229,7 @@ These are manual acceptance tests, not automated end-to-end tests.
 <img width="1362" height="609" alt="agrilink-extension-dashboard" src="https://github.com/user-attachments/assets/74b1ddcd-ab2c-4eed-ab92-db012cd8d0a9" />
 
 
-## 10. Deployment Configuration
+## 9. Deployment Configuration
 
 ### Vercel — Frontend
 
@@ -297,7 +269,7 @@ The production application uses PostgreSQL hosted on Neon.
 
 The Prisma schema uses the PostgreSQL provider and reads its database connection settings from environment variables.
 
-## 11. Project Documentation
+## 10. Project Documentation
 
 - [Requirements](docs/REQUIREMENTS.md)
 - [Architecture and Data Model](docs/ARCHITECTURE.md)
@@ -305,7 +277,7 @@ The Prisma schema uses the PostgreSQL provider and reads its database connection
 - [Testing and Acceptance Plan](docs/TEST-PLAN.md)
 - [User Guide](docs/USER-GUIDE.md)
 
-## 12. Limitations and Future Improvements
+## 11. Limitations and Future Improvements
 
 AgriLink is an academic minimum viable product (MVP).
 
@@ -321,7 +293,7 @@ Potential future improvements include:
 
 Asking prices are user-entered listing prices and should not be interpreted as official or independently verified market prices. The application does not process payments or guarantee transaction fulfilment.
 
-## 13. Project Status
+## 12. Project Status
 
 The AgriLink application has been deployed successfully, and its main user workflows have been manually tested on the live environment.
 
