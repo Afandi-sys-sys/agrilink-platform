@@ -3,7 +3,9 @@ import { PrismaClient } from "@prisma/client";
 import * as bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 async function main() {
-  const passwordHash = await bcrypt.hash("AgriLinkDemo123!", 10);
+  const demoPassword = process.env.DEMO_PASSWORD;
+  if (!demoPassword) throw new Error("DEMO_PASSWORD is required");
+  const passwordHash = await bcrypt.hash(demoPassword, 10);
   const admin = await prisma.user.upsert({
     where: { email: "admin@agrilink.local" },
     update: {},
@@ -42,7 +44,7 @@ async function main() {
   for (const article of articles) {
     if (!(await prisma.article.findFirst({ where: { title: article.title } }))) await prisma.article.create({ data: article });
   }
-  console.log("Seed complete. Demo password for all accounts: AgriLinkDemo123!");
+  console.log("Seed complete. Demo accounts created or already present.");
   console.log("admin@agrilink.local | farmer@agrilink.local | buyer@agrilink.local | extension@agrilink.local");
 }
 main().catch(error => { console.error(error); process.exit(1); }).finally(() => prisma.$disconnect());
